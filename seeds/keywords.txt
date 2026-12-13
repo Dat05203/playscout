@@ -1,0 +1,260 @@
+# Từ khóa hạt giống. Mỗi dòng một từ khóa.
+# Mặc định tìm ở mọi quốc gia trong config.COUNTRIES.
+# Thêm "@vn" (hoặc "@vn,us") ở cuối để chỉ tìm ở quốc gia đó.
+
+## AI
+ai photo generator
+ai photo editor
+ai headshot
+ai avatar
+ai art generator
+ai video generator
+ai chat
+ai chatbot
+ai companion
+ai assistant
+ai homework helper
+math solver
+ai translator
+ai voice changer
+ai music generator
+ai song generator
+ai baby generator
+ai face swap
+ai tattoo
+ai interior design
+ai hairstyle
+ai outfit
+ai resume builder
+ai writer
+ai note taker
+ai summarizer
+ai scanner
+ai calorie counter
+ai plant identifier
+ai fitness coach
+ai bible
+ai detector
+ai logo maker
+ai photo enhancer
+ai cartoon
+ai video editor
+ai dance
+
+## Tâm linh
+ai astrology
+astrology
+horoscope
+tarot
+numerology
+palm reader
+ai palm reading
+dream interpretation
+manifestation
+affirmations
+bible
+prayer
+meditation
+
+## Tiện ích
+phone cleaner
+battery saver
+vpn
+file manager
+qr scanner
+pdf scanner
+pdf editor
+document scanner
+weather
+wifi analyzer
+call recorder
+screen recorder
+app lock
+photo vault
+wallpaper
+live wallpaper
+ringtone
+keyboard themes
+fonts
+widgets
+icon pack
+launcher
+caller id
+tv remote
+screen mirroring
+printer
+bluetooth finder
+fake call
+phone tracker
+family locator
+parental control
+car scanner obd
+speedometer
+gps navigation
+
+## Sức khỏe & thói quen
+step counter
+fasting tracker
+calorie counter
+water reminder
+sleep tracker
+period tracker
+pregnancy tracker
+baby tracker
+home workout
+wall pilates
+yoga
+face yoga
+posture
+hearing test
+blood pressure
+heart rate monitor
+mental health journal
+habit tracker
+todo list
+planner
+budget tracker
+expense tracker
+
+## Sáng tạo & công việc
+receipt scanner
+invoice maker
+signature maker
+logo maker
+poster maker
+video editor
+photo collage
+background remover
+slideshow maker
+reels template
+subtitle generator
+teleprompter
+sticker maker
+
+## Học tập & giải trí
+language learning
+learn english
+dictionary
+flashcards
+kids learning
+coloring book
+drawing
+piano
+guitar tuner
+karaoke
+audiobooks
+novel reader
+webtoon
+manga reader
+dating
+random video chat
+pet translator
+dog training
+plant care
+recipe
+meal planner
+grocery list
+crypto tracker
+stock tracker
+cashback
+
+## Game
+obby
+brainrot
+skibidi
+parkour
+asmr game
+merge game
+idle game
+tycoon
+simulator
+car driving
+bus simulator
+truck simulator
+3d runner
+hypercasual
+block puzzle
+sort puzzle
+water sort
+screw puzzle
+nuts and bolts
+jigsaw
+word game
+crossword
+sudoku
+match 3
+tile match
+triple match
+hidden objects
+find differences
+color by number
+makeover
+dress up
+doll house
+cooking game
+restaurant game
+solitaire
+mahjong
+bingo
+domino
+chess
+tower defense
+roguelike
+zombie shooter
+sniper
+battle royale
+racing
+drift
+motorcycle game
+horror game
+backrooms
+escape room
+mystery game
+prank game
+pet simulator
+cat game
+horse game
+farm game
+fishing game
+golf
+football game
+cricket game
+basketball game
+stickman
+ragdoll
+sandbox
+block craft
+pixel art
+idle rpg
+gacha
+anime game
+visual novel
+choose your story
+trivia
+quiz
+iq test
+brain test
+riddle
+draw puzzle
+physics puzzle
+ball sort
+rope rescue
+pin pull
+parking jam
+traffic escape
+bus jam
+car parking
+arrow puzzle
+yarn sort
+cleaning asmr
+satisfying game
+
+## Riêng Việt Nam
+tử vi @vn
+xem bói @vn
+học tiếng anh @vn
+chỉnh ảnh ai @vn
+ghép ảnh @vn
+dọn rác điện thoại @vn
+game nối @vn
+đố vui @vn

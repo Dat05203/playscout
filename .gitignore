@@ -1,0 +1,18 @@
+# môi trường và bí mật
+.venv/
+.env
+.streamlit/secrets.toml
+
+# dữ liệu, log, báo cáo sinh ra khi chạy
+data/
+logs/
+reports/
+spike/out/
+*.db
+*.db-journal
+
+# rác Python / hệ điều hành
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

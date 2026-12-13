@@ -1,0 +1,13 @@
+# Subreddit lấy bài mới mỗi ngày (bỏ "r/"). Thêm subreddit theo sở thích/ngách bạn quan tâm.
+SomebodyMakeThis
+AppIdeas
+androidapps
+apps
+iphone
+productivity
+ADHD
+smallbusiness
+Entrepreneur
+SideProject
+startups
+NoStupidQuestions
