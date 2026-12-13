@@ -343,6 +343,12 @@ def run(signals=True, ideas=True):
             log.warning("Ý tưởng: chưa có khóa Claude hợp lệ (ant auth login hoặc ANTHROPIC_API_KEY), bỏ qua.")
         except anthropic.APIConnectionError as e:
             log.warning("Ý tưởng: không kết nối được Claude: %r", e)
+        except anthropic.BadRequestError as e:
+            if "credit balance is too low" in str(e):
+                db.log_source(con, "claude_ideas", "hết credit API", 0, _t.time() - t0)
+                log.warning("Ý tưởng: tài khoản Claude Console chưa có credit API, bỏ qua bước viết ý tưởng.")
+            else:
+                log.warning("Ý tưởng lỗi: %r", e)
         except Exception as e:
             log.warning("Ý tưởng lỗi: %r", e)
     return con
