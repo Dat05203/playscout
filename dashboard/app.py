@@ -748,10 +748,23 @@ def page_keywords():
 
 def page_lookup():
     header()
+    store = ui.seg("Cửa hàng", ["Google Play", "App Store"], "lookup_store",
+                   fmt=lambda x: {"Google Play": "Google Play (Android)", "App Store": "App Store (iOS)"}[x])
+    if store == "App Store":
+        st.markdown("**Tra cứu app iOS** — tìm trực tiếp trên App Store (Mỹ) theo tên, hoặc dán link apps.apple.com.")
+        text = st.text_input("Tên app, nhà phát triển, link App Store hoặc id", key="lookup_q",
+                             placeholder="vd: usgard, https://apps.apple.com/us/app/…/id123456789")
+        if text.strip():
+            import ios
+            ios.page(text)
+        return
     st.markdown("**Tra cứu app** — tìm trong dữ liệu đã quét, hoặc dán link / app id Google Play để lấy ngay.")
     text = st.text_input("Tên app, nhà phát triển, app id hoặc link Play", key="lookup_q",
                          placeholder="vd: vedasky, com.example.app, https://play.google.com/store/apps/details?id=…")
     if not text.strip():
+        return
+    if "apps.apple.com" in text:
+        st.info("Đây là link App Store, hãy chọn **App Store (iOS)** ở trên.")
         return
     import re
     m = re.search(r"id=([\w.]+)", text) or re.fullmatch(r"\s*([a-zA-Z]\w*(?:\.\w+)+)\s*", text)
@@ -784,6 +797,9 @@ def page_lookup():
     f = df[df["title"].str.contains(text, case=False, na=False)
            | df["developer"].str.contains(text, case=False, na=False)].sort_values("installs", ascending=False)
     st.caption(f"{len(f)} app khớp · bấm vào tên app (hoặc ô bất kỳ trên dòng) để xem phân tích bên phải")
+    if f.empty:
+        st.info("Không thấy trong dữ liệu Google Play đã quét. Nếu là app iPhone, chọn **App Store (iOS)** ở trên; "
+                "nếu là app Android, dán link hoặc app id Google Play để lấy ngay.")
     v3.master_detail(f.head(200), "lookup_tbl", ["icon", "title", "developer", "genre", "installs", "per_day",
                                                  "age_days", "opportunity", "emerging", "score", "warn"],
                      TABLE_COLS, height=560)
@@ -871,7 +887,10 @@ def idea_meta(r):
     """(icon url, 'Game'|'App') cho thẻ: lấy từ app gốc, nếu không có thì từ đối thủ đầu tiên / thể loại."""
     app_id = v3.idea_app_id(r)
     icon, kind = None, None
-    if app_id:
+    rep = r["report"] or {}
+    if app_id and str(app_id).startswith("ios:"):
+        icon, kind = rep.get("icon"), ("Game" if rep.get("is_game") else "App")
+    elif app_id:
         icon, kind = data.app_icons().get(app_id, (None, None))
     comps = r["competitors"] or []
     if not icon and comps:
@@ -893,15 +912,20 @@ def render_idea(r, expanded=False, key_prefix="idea"):
         kb = (":violet-badge[:material/sports_esports: Game]" if kind == "Game"
               else ":blue-badge[:material/smartphone: App]")
         sb = f":{STATUS_COLOR.get(r['status'] or 'mới', 'gray')}-badge[{r['status'] or 'mới'}]"
+        if str(v3.idea_app_id(r) or "").startswith("ios:"):
+            kb += " :gray-badge[:material/phone_iphone: iOS]"
         top[1].markdown(f"#### {r['title']}\n{kb} {sb}{_verdict_badge(rep)}"
                         + (" :green-badge[:material/auto_awesome: AI]" if (rep or {}).get("ai") else "")
                         + (" :orange-badge[:material/phone_iphone: Mockup]" if (rep or {}).get("mockup") else ""))
         top[1].caption(f"{r['category'] or ''} · {r['day']} · {ORIGIN_LABEL.get(r['origin'], 'tự đề xuất')}")
-        top[2].metric("Điểm", int(r['score'] or 0), help="Thang 100")
+        sc_ = r["score"]
+        top[2].metric("Điểm", "–" if sc_ is None or pd.isna(sc_) else int(sc_),
+                      help="Thang 100" if sc_ is not None and not pd.isna(sc_) else
+                      "Thẻ từ app iOS chưa có điểm (Apple không công bố lượt tải). Xem Phân tích AI.")
         st.markdown(r["one_liner"] or "")
         sc = st.columns(5) if r.get("origin") != "brief" else []
         for col, (k, name) in zip(sc, SCORE_NAMES):
-            v = r[k] or 0
+            v = 0 if r[k] is None or pd.isna(r[k]) else r[k]
             col.progress(v / 5, text=f"{name} {v:.1f}/5")
 
         with st.expander("Chi tiết, đối thủ, bằng chứng", expanded=expanded):

@@ -80,8 +80,41 @@ def _screens(detail, n=6):
     return out
 
 
+def _ios_gather(ios_id):
+    """Như gather() nhưng cho app App Store (app_id dạng 'ios:<id>')."""
+    from sources import appstore
+    a = appstore.lookup(ios_id) or {}
+    rv = []
+    try:
+        rv = appstore.reviews(ios_id, pages=6)
+    except Exception as e:
+        log.warning("Không đọc được review iOS %s: %s", ios_id, e)
+    bad = [f"[{r['stars']}★] {r['title']}: {r['text'][:300]}" for r in rv if r["stars"] <= 3][:60]
+    good = [f"[5★] {r['title']}: {r['text'][:200]}" for r in rv if r["stars"] == 5][:20]
+    comps = []
+    try:
+        comps = [{"title": c["title"], "developer": c["developer"], "ratings": c["ratings"], "score": c["score"]}
+                 for c in appstore.search_full(a.get("genre") and a.get("title", ""), limit=12)
+                 if c["ios_id"] != str(ios_id)][:10]
+    except Exception:
+        pass
+    info = {
+        "store": "App Store (US) — Apple không công bố lượt tải; dùng số đánh giá để đoán độ phổ biến",
+        "app_id": f"ios:{ios_id}", "title": a.get("title"), "developer": a.get("developer"),
+        "genre": a.get("genre"), "genres": a.get("genres"), "rating": a.get("score"), "ratings": a.get("ratings"),
+        "released": a.get("released"), "updated": a.get("updated"), "version": a.get("version"),
+        "price": a.get("price_text"), "content_rating": a.get("age_rating"), "size_mb": a.get("size_mb"),
+        "release_notes": (a.get("release_notes") or "")[:800], "description": (a.get("description") or "")[:4000],
+        "competitors_same_search": comps, "complaints_1to3_star": bad, "praise_5_star": good,
+    }
+    return info, (a.get("screenshots") or [])[:6], ad_links(a.get("title") or "", a.get("developer") or "",
+                                                            a.get("seller_url"))
+
+
 def gather(app_id):
     """Gom dữ liệu cho phân tích. Trả về (dict dữ liệu, list url ảnh, dict link quảng cáo)."""
+    if str(app_id).startswith("ios:"):
+        return _ios_gather(str(app_id)[4:])
     import collect
     con = db.connect()
     row = con.execute("SELECT * FROM apps WHERE app_id = ?", (app_id,)).fetchone()
@@ -146,6 +179,13 @@ def analyze(app_id, extra=None):
 
 def links_only(app_id):
     """Link quảng cáo khi chưa chạy AI (không cần khóa Claude)."""
+    if str(app_id).startswith("ios:"):
+        from sources import appstore
+        try:
+            a = appstore.lookup(str(app_id)[4:]) or {}
+        except Exception:
+            a = {}
+        return ad_links(a["title"], a.get("developer"), a.get("seller_url")) if a.get("title") else {}
     con = db.connect()
     row = con.execute("SELECT title, developer FROM apps WHERE app_id = ?", (app_id,)).fetchone()
     con.close()
@@ -220,18 +260,33 @@ def parse_manual(text, app_id, shots, links):
 
 # ------------------------------------------------------------------ mockup (dán tay qua claude.ai)
 
-def mockup_prompt(app_id, idea=None, ai=None):
-    """Prompt nhờ claude.ai dựng mockup HTML cho bản của mình. idea: dict thẻ ý tưởng; ai: report['ai'] nếu có."""
+def _detail(app_id):
+    """Chi tiết app dạng giống google-play-scraper (title, genre, summary, description, …) cho cả iOS."""
+    if str(app_id).startswith("ios:"):
+        from sources import appstore
+        try:
+            a = appstore.lookup(str(app_id)[4:]) or {}
+        except Exception:
+            a = {}
+        return {"title": a.get("title"), "genre": a.get("genre"), "summary": (a.get("release_notes") or "")[:200],
+                "description": a.get("description"), "inAppProductPrice": a.get("price_text"),
+                "containsAds": None, "_shots": (a.get("screenshots") or [])[:6]}
     import collect
     try:
         r = collect.fetch_detail(app_id)
-        d = r[0] if r else {}
+        return r[0] if r else {}
     except Exception:
-        d = {}
-    shots = _screens(d)
+        return {}
+
+
+def mockup_prompt(app_id, idea=None, ai=None):
+    """Prompt nhờ claude.ai dựng mockup HTML cho bản của mình. idea: dict thẻ ý tưởng; ai: report['ai'] nếu có."""
+    d = _detail(app_id)
+    shots = d.get("_shots") or _screens(d)
     parts = [
         "Bạn là designer UI/UX mobile. Tôi là lập trình viên làm app một mình, muốn làm một app cạnh tranh với app "
-        f"\"{d.get('title') or app_id}\" ({d.get('genre') or ''}) trên Google Play. Hãy dựng MOCKUP giao diện cho app "
+        f"\"{d.get('title') or app_id}\" ({d.get('genre') or ''}) trên "
+        f"{'App Store (iOS)' if str(app_id).startswith('ios:') else 'Google Play'}. Hãy dựng MOCKUP giao diện cho app "
         "CỦA TÔI (không phải app gốc).",
         "",
         "Yêu cầu:",
