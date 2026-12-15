@@ -3,12 +3,18 @@
 Tool tự quét Google Play mỗi sáng để tìm app mới tăng nhanh và đọc review 1 sao.
 Kế hoạch: [PROPOSAL.md](PROPOSAL.md) · Kết quả thử: [spike/PHASE0_RESULTS.md](spike/PHASE0_RESULTS.md)
 
-## Cài đặt
+## Cài đặt trên máy mới
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-```
+Cần Git và Python 3.10 trở lên.
+
+1. `git clone https://github.com/Dat05203/playscout.git`
+2. Tải `playscout-data.zip` ở mục [Releases](https://github.com/Dat05203/playscout/releases) vào thư mục `playscout`.
+3. Trong thư mục đó chạy: `powershell -ExecutionPolicy Bypass -File setup.ps1`
+4. Nháy đúp `run_dashboard.cmd`.
+
+`.env` không có trên GitHub; `setup.ps1` tạo file mẫu, muốn dùng Claude API thì điền khóa mới vào đó.
+
+Chuyển dữ liệu sang máy khác lần sau: `.venv\Scripts\python backup_data.py` rồi đưa file zip lên Releases.
 
 ## Chạy
 
