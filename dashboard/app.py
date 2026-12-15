@@ -12,6 +12,7 @@ import streamlit as st
 
 import data
 import ui
+import solo
 import v3
 
 st.set_page_config(page_title="PlayScout", page_icon=str(ui.ASSETS / "mark.svg"), layout="wide")
@@ -1143,6 +1144,7 @@ PAGES["lookup"] = _page(page_lookup, "Tra cứu", "search", "tra-cuu")
 PAGES["detail"] = _page(page_detail, "Chi tiết app", "smartphone", "app")
 _nw = len(data.watchlist())
 PAGES["watch"] = _page(v3.page_watch, f"Theo dõi ({_nw})" if _nw else "Theo dõi", "visibility", "theo-doi")
+PAGES["solo"] = _page(solo.page, "Đề xuất làm", "recommend", "de-xuat")
 PAGES["ideas"] = _page(page_ideas, "Thẻ ý tưởng", "lightbulb", "y-tuong")
 PAGES["miner"] = _page(v3.page_miner, "Review Miner", "reviews", "review-miner")
 PAGES["research"] = _page(page_research, "Nghiên cứu ý tưởng", "science", "nghien-cuu")
@@ -1153,7 +1155,7 @@ PAGES["system"] = _page(page_system, "Hệ thống", "monitor_heart", "he-thong"
 nav = st.navigation({
     "Thị trường": [PAGES[k] for k in ("overview", "emerging", "softlaunch", "charts", "niches", "keywords", "devs",
                                       "lookup", "detail")],
-    "Ý tưởng": [PAGES[k] for k in ("watch", "ideas", "miner", "research", "signals")],
+    "Ý tưởng": [PAGES[k] for k in ("solo", "watch", "ideas", "miner", "research", "signals")],
     "Khác": [PAGES["settings"], PAGES["system"]],
 }, position="sidebar", expanded=True)
 st.session_state["_pages"] = PAGES
