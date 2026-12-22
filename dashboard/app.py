@@ -12,6 +12,7 @@ import streamlit as st
 
 import data
 import ui
+import feed
 import solo
 import v3
 
@@ -1134,6 +1135,7 @@ def _page(fn, title, icon, url=None, default=False):
 
 
 PAGES["overview"] = _page(page_overview, "Tổng quan", "dashboard", default=True)
+PAGES["feed"] = _page(feed.page, "Bảng tin", "newspaper", "bang-tin")
 PAGES["emerging"] = _page(page_emerging, "App mới nổi", "trending_up", "moi-noi")
 PAGES["softlaunch"] = _page(page_softlaunch, "Soft launch", "rocket_launch", "soft-launch")
 PAGES["charts"] = _page(v3.page_charts, "Top chart", "leaderboard", "top-chart")
@@ -1153,7 +1155,7 @@ PAGES["settings"] = _page(v3.page_settings, "Cài đặt & nguồn", "tune", "ca
 PAGES["system"] = _page(page_system, "Hệ thống", "monitor_heart", "he-thong")
 
 nav = st.navigation({
-    "Thị trường": [PAGES[k] for k in ("overview", "emerging", "softlaunch", "charts", "niches", "keywords", "devs",
+    "Thị trường": [PAGES[k] for k in ("overview", "feed", "emerging", "softlaunch", "charts", "niches", "keywords", "devs",
                                       "lookup", "detail")],
     "Ý tưởng": [PAGES[k] for k in ("solo", "watch", "ideas", "miner", "research", "signals")],
     "Khác": [PAGES["settings"], PAGES["system"]],

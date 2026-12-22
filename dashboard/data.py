@@ -229,3 +229,13 @@ def add_idea(row):
     con.close()
     ideas_df.clear()
     return cur.lastrowid
+
+
+@st.cache_data(ttl=TTL)
+def app_updates():
+    """Lần cập nhật gần nhất trên Play (ngày) và phiên bản, mỗi app một dòng."""
+    df = q("""SELECT s.app_id, s.updated, s.version FROM snapshots s
+              JOIN (SELECT app_id, MAX(day) d FROM snapshots WHERE updated IS NOT NULL GROUP BY app_id) m
+                ON m.app_id = s.app_id AND m.d = s.day""")
+    df["updated_day"] = pd.to_datetime(df["updated"], unit="s", errors="coerce").dt.normalize()
+    return df[["app_id", "updated_day", "version"]]
